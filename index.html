@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecVortex — Budget PC Builder India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- 3D Model Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="pad-dot"></span>
+        <h1>SPECVORTEX</h1>
+      </div>
+      <p class="subtitle">Enter your budget. Get compatible builds with specs, 3D preview &amp; buy links.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel controls-panel">
+      <div class="budget-display-row">
+        <label for="budgetInput" class="label">YOUR BUDGET (INR)</label>
+        <div class="budget-number-wrap">
+          <span class="rupee">₹</span>
+          <input type="number" id="budgetInput" min="35000" max="400000" step="1000" value="67000" />
+        </div>
+      </div>
+
+      <input type="range" id="budgetSlider" min="35000" max="400000" step="1000" value="67000" />
+
+      <div class="quick-budgets">
+        <button type="button" class="chip" data-budget="50000">₹50K</button>
+        <button type="button" class="chip" data-budget="67000">₹67K</button>
+        <button type="button" class="chip" data-budget="100000">₹1L</button>
+        <button type="button" class="chip" data-budget="150000">₹1.5L</button>
+        <button type="button" class="chip" data-budget="250000">₹2.5L</button>
+      </div>
+
+      <div class="usecase-row">
+        <span class="label">PRIMARY USE</span>
+        <div class="usecase-buttons" role="group" aria-label="Primary use case">
+          <button type="button" class="use-btn active" data-use="gaming">Gaming</button>
+          <button type="button" class="use-btn" data-use="editing">Editing / Work</button>
+          <button type="button" class="use-btn" data-use="office">Office / Study</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button type="button" id="buildBtn" class="use-btn active" style="width: 100%; padding: 12px; font-size: 1rem;">
+          Find Compatible Builds
+        </button>
+      </div>
+    </section>
+
+    <section id="results" class="results-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>* Prices marked with <strong>*</strong> are approximate estimates (verify live price before buying).</p>
+      <p id="affiliateNotice" class="muted"></p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/builder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
