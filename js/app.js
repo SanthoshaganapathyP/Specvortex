@@ -37,6 +37,19 @@ function getBuyLinks(part) {
   return { amazonUrl, flipkartUrl };
 }
 
+function handleUnavailableClick(outStore, altStore, altUrl, altAvailable, partName) {
+  if (altAvailable && altUrl) {
+    const goToAlt = confirm(
+      `Stock is currently unavailable on ${outStore} for ${partName}.\n\nClick OK to view it on ${altStore} instead.`
+    );
+    if (goToAlt) {
+      window.open(altUrl, "_blank");
+    }
+  } else {
+    alert(`Stock is currently unavailable on both Amazon and Flipkart for ${partName}.`);
+  }
+}
+
 function init3DPreview(idx, build) {
   const container = document.getElementById(`pc3d-${idx}`);
   if (!container || typeof THREE === "undefined") return;
@@ -262,14 +275,15 @@ function renderBuilds() {
 
       const isAmazonAvailable = part.amazonStock !== false;
       const isFlipkartAvailable = part.flipkartStock !== false;
+      const safeName = part.name.replace(/'/g, "\\'");
 
       const amazonBtnHtml = isAmazonAvailable
         ? `<a class="buy-btn buy-amazon" href="${amazonUrl}" target="_blank" rel="noopener">Buy on Amazon</a>`
-        : `<span class="buy-btn unavailable" title="Out of stock on Amazon">Amazon: Currently Unavailable</span>`;
+        : `<button type="button" class="buy-btn unavailable" onclick="handleUnavailableClick('Amazon', 'Flipkart', '${flipkartUrl}', ${isFlipkartAvailable}, '${safeName}')">Amazon: Unavailable</button>`;
 
       const flipkartBtnHtml = isFlipkartAvailable
         ? `<a class="buy-btn buy-flipkart" href="${flipkartUrl}" target="_blank">Buy on Flipkart</a>`
-        : `<span class="buy-btn unavailable" title="Out of stock on Flipkart">Flipkart: Currently Unavailable</span>`;
+        : `<button type="button" class="buy-btn unavailable" onclick="handleUnavailableClick('Flipkart', 'Amazon', '${amazonUrl}', ${isAmazonAvailable}, '${safeName}')">Flipkart: Unavailable</button>`;
 
       return `
         <div class="part-item">
