@@ -21,33 +21,17 @@ function formatINR(num) {
   return "₹" + num.toLocaleString("en-IN");
 }
 
-function getBuyLinks(part) {
-  const query = encodeURIComponent(part.name);
-  let amazonUrl = part.amazonUrl ? part.amazonUrl.trim() : `https://www.amazon.in/s?k=${query}`;
-  let flipkartUrl = part.flipkartUrl ? part.flipkartUrl.trim() : `https://www.flipkart.com/search?q=${query}`;
-
-  if (typeof RIGFIT_CONFIG !== "undefined") {
-    if (RIGFIT_CONFIG.amazonTag && !part.amazonUrl) {
-      amazonUrl += `&tag=${encodeURIComponent(RIGFIT_CONFIG.amazonTag)}`;
-    }
-    if (RIGFIT_CONFIG.flipkartAffid && !part.flipkartUrl) {
-      flipkartUrl += `&affid=${encodeURIComponent(RIGFIT_CONFIG.flipkartAffid)}`;
-    }
+function getBuyUrl(part) {
+  if (part.buyUrl && part.buyUrl.trim()) {
+    return part.buyUrl.trim();
   }
-  return { amazonUrl, flipkartUrl };
-}
-
-function handleUnavailableClick(outStore, altStore, altUrl, altAvailable, partName) {
-  if (altAvailable && altUrl) {
-    const goToAlt = confirm(
-      `Stock is currently unavailable on ${outStore} for ${partName}.\n\nClick OK to view it on ${altStore} instead.`
-    );
-    if (goToAlt) {
-      window.open(altUrl, "_blank");
-    }
-  } else {
-    alert(`Stock is currently unavailable on both Amazon and Flipkart for ${partName}.`);
+  if (part.amazonUrl && part.amazonUrl.trim()) {
+    return part.amazonUrl.trim();
   }
+  if (part.flipkartUrl && part.flipkartUrl.trim()) {
+    return part.flipkartUrl.trim();
+  }
+  return `https://www.amazon.in/s?k=${encodeURIComponent(part.name)}`;
 }
 
 function init3DPreview(idx, build) {
@@ -269,21 +253,9 @@ function renderBuilds() {
 
     const partsHtml = PART_LABELS.map(([key, label]) => {
       const part = build.parts[key];
-      const { amazonUrl, flipkartUrl } = getBuyLinks(part);
+      const buyUrl = getBuyUrl(part);
       const estMark = part.est ? " *" : "";
       const perfScore = key === "gpu" ? part.gameScore : key === "cpu" ? part.editScore : null;
-
-      const isAmazonAvailable = part.amazonStock !== false;
-      const isFlipkartAvailable = part.flipkartStock !== false;
-      const safeName = part.name.replace(/'/g, "\\'");
-
-      const amazonBtnHtml = isAmazonAvailable
-        ? `<a class="buy-btn buy-amazon" href="${amazonUrl}" target="_blank" rel="noopener">Buy on Amazon</a>`
-        : `<button type="button" class="buy-btn unavailable" onclick="handleUnavailableClick('Amazon', 'Flipkart', '${flipkartUrl}', ${isFlipkartAvailable}, '${safeName}')">Amazon: Unavailable</button>`;
-
-      const flipkartBtnHtml = isFlipkartAvailable
-        ? `<a class="buy-btn buy-flipkart" href="${flipkartUrl}" target="_blank">Buy on Flipkart</a>`
-        : `<button type="button" class="buy-btn unavailable" onclick="handleUnavailableClick('Flipkart', 'Amazon', '${amazonUrl}', ${isAmazonAvailable}, '${safeName}')">Flipkart: Unavailable</button>`;
 
       return `
         <div class="part-item">
@@ -304,8 +276,7 @@ function renderBuilds() {
             </div>` : ""}
           ${part.price > 0 ? `
           <div class="buy-links">
-            ${amazonBtnHtml}
-            ${flipkartBtnHtml}
+            <a class="buy-btn buy-amazon" style="width: 100%; text-align: center;" href="${buyUrl}" target="_blank" rel="noopener">Buy Now</a>
           </div>` : ""}
         </div>`;
     }).join("");
