@@ -50,7 +50,7 @@ const PARTS = {
       specs: "6 Cores / 12 Threads • up to 4.4 GHz • AM4",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=Ryzen+5+5600",
       amazonUrl: "https://www.amazon.in/dp/B09VCHR1CF",
-      flipkartUrl: "https://www.flipkart.com/search?q=AMD+Ryzen+5+5600",
+      flipkartUrl: "https://www.flipkart.com/amd-ryzen-5-5600-3-5-ghz-upto-4-4-am4-socket-6-cores-12-threads-desktop-processor/p/itmd06fa0a4",
       amazonStock: true,
       flipkartStock: true
     },
