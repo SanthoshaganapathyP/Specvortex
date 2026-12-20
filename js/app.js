@@ -260,6 +260,17 @@ function renderBuilds() {
       const estMark = part.est ? " *" : "";
       const perfScore = key === "gpu" ? part.gameScore : key === "cpu" ? part.editScore : null;
 
+      const isAmazonAvailable = part.amazonStock !== false;
+      const isFlipkartAvailable = part.flipkartStock !== false;
+
+      const amazonBtnHtml = isAmazonAvailable
+        ? `<a class="buy-btn buy-amazon" href="${amazonUrl}" target="_blank" rel="noopener">Buy on Amazon</a>`
+        : `<span class="buy-btn unavailable" title="Out of stock on Amazon">Amazon: Currently Unavailable</span>`;
+
+      const flipkartBtnHtml = isFlipkartAvailable
+        ? `<a class="buy-btn buy-flipkart" href="${flipkartUrl}" target="_blank">Buy on Flipkart</a>`
+        : `<span class="buy-btn unavailable" title="Out of stock on Flipkart">Flipkart: Currently Unavailable</span>`;
+
       return `
         <div class="part-item">
           <div class="part-top">
@@ -279,8 +290,8 @@ function renderBuilds() {
             </div>` : ""}
           ${part.price > 0 ? `
           <div class="buy-links">
-            <a class="buy-btn buy-amazon" href="${amazonUrl}" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
-            <a class="buy-btn buy-flipkart" href="${flipkartUrl}" target="_blank" rel="noopener noreferrer">Buy on Flipkart</a>
+            ${amazonBtnHtml}
+            ${flipkartBtnHtml}
           </div>` : ""}
         </div>`;
     }).join("");
