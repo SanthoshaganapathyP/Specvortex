@@ -13,7 +13,7 @@ const PARTS = {
       officeScore: 70,
       specs: "4 Cores / 8 Threads • up to 4.3 GHz • LGA1700",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=i3-12100F",
-      amazonUrl: "https://www.amazon.in/dp/B09NPJX7PV",
+      amazonUrl: "https://www.amazon.in/s?k=Intel+Core+i3+12100F+processor",
       flipkartUrl: "https://www.flipkart.com/search?q=Intel+Core+i3+12100F",
       amazonStock: true,
       flipkartStock: true
@@ -49,7 +49,7 @@ const PARTS = {
       officeScore: 80,
       specs: "6 Cores / 12 Threads • up to 4.4 GHz • AM4",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=Ryzen+5+5600",
-      amazonUrl: "https://www.amazon.in/dp/B09VCHR1CF",
+      amazonUrl: "https://www.amazon.in/s?k=AMD+Ryzen+5+5600+processor",
       flipkartUrl: "https://www.flipkart.com/amd-ryzen-5-5600-3-5-ghz-upto-4-4-am4-socket-6-cores-12-threads-desktop-processor/p/itmd06fa0a4",
       amazonStock: true,
       flipkartStock: true
@@ -67,7 +67,7 @@ const PARTS = {
       officeScore: 88,
       specs: "10 Cores (6P+4E) / 16 Threads • up to 4.6 GHz",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=i5-13400F",
-      amazonUrl: "https://www.amazon.in/dp/B0BQ6S855P",
+      amazonUrl: "https://www.amazon.in/s?k=Intel+Core+i5+13400F+processor",
       flipkartUrl: "https://www.flipkart.com/search?q=Intel+Core+i5+13400F",
       amazonStock: true,
       flipkartStock: true
@@ -85,7 +85,7 @@ const PARTS = {
       officeScore: 90,
       specs: "6 Cores / 12 Threads • up to 5.1 GHz • AM5",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=Ryzen+5+7600",
-      amazonUrl: "https://www.amazon.in/dp/B0BMQJWBDM",
+      amazonUrl: "https://www.amazon.in/s?k=AMD+Ryzen+5+7600+processor",
       flipkartUrl: "https://www.flipkart.com/search?q=AMD+Ryzen+5+7600",
       amazonStock: true,
       flipkartStock: true
@@ -103,7 +103,7 @@ const PARTS = {
       officeScore: 95,
       specs: "8 Cores / 16 Threads • up to 5.3 GHz • AM5",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=Ryzen+7+7700",
-      amazonUrl: "https://www.amazon.in/dp/B0BMQH3554",
+      amazonUrl: "https://www.amazon.in/s?k=AMD+Ryzen+7+7700+processor",
       flipkartUrl: "https://www.flipkart.com/search?q=AMD+Ryzen+7+7700",
       amazonStock: true,
       flipkartStock: true
@@ -121,7 +121,7 @@ const PARTS = {
       officeScore: 98,
       specs: "20 Cores (8P+12E) / 28 Threads • up to 5.6 GHz",
       img: "https://via.placeholder.com/160x100/0f172a/00f0ff?text=i7-14700K",
-      amazonUrl: "https://www.amazon.in/dp/B0CGJ41C9W",
+      amazonUrl: "https://www.amazon.in/s?k=Intel+Core+i7+14700K+processor",
       flipkartUrl: "https://www.flipkart.com/search?q=Intel+Core+i7+14700K",
       amazonStock: true,
       flipkartStock: true
@@ -151,7 +151,7 @@ const PARTS = {
       officeScore: 70,
       specs: "8GB GDDR6 • 1080p Medium/High Gaming",
       img: "https://via.placeholder.com/160x100/0f172a/ff6b6b?text=RX+6600",
-      amazonUrl: "https://www.amazon.in/dp/B09J8VCFWN",
+      amazonUrl: "https://www.amazon.in/s?k=ASRock+Radeon+RX+6600+8GB",
       flipkartUrl: "https://www.flipkart.com/search?q=ASRock+Radeon+RX+6600+8GB",
       amazonStock: true,
       flipkartStock: false
@@ -166,7 +166,7 @@ const PARTS = {
       officeScore: 75,
       specs: "8GB GDDR6 • 1080p High + DLSS 3",
       img: "https://via.placeholder.com/160x100/0f172a/76b900?text=RTX+4060",
-      amazonUrl: "https://www.amazon.in/dp/B0C8KQRH32",
+      amazonUrl: "https://www.amazon.in/s?k=Gigabyte+RTX+4060+Gaming+OC+8GB",
       flipkartUrl: "https://www.flipkart.com/search?q=Gigabyte+RTX+4060+Gaming+OC+8GB",
       amazonStock: true,
       flipkartStock: true
@@ -181,7 +181,7 @@ const PARTS = {
       officeScore: 80,
       specs: "8GB GDDR7 • 1080p Ultra / 1440p Gaming",
       img: "https://via.placeholder.com/160x100/0f172a/76b900?text=RTX+5060",
-      amazonUrl: "https://www.amazon.in/dp/B0F8J4K5M1",
+      amazonUrl: "https://www.amazon.in/s?k=Gigabyte+RTX+5060+Windforce+OC+8GB",
       flipkartUrl: "https://www.flipkart.com/search?q=Gigabyte+RTX+5060+Windforce+OC+8GB",
       amazonStock: true,
       flipkartStock: false
@@ -196,7 +196,7 @@ const PARTS = {
       officeScore: 85,
       specs: "12GB GDDR7 • 1440p Ultra Gaming",
       img: "https://via.placeholder.com/160x100/0f172a/76b900?text=RTX+5070",
-      amazonUrl: "https://www.amazon.in/dp/B0DX7N9R8V",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+RTX+5070+Shadow+2X+OC+12GB",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+RTX+5070+Shadow+2X+OC+12GB",
       amazonStock: true,
       flipkartStock: false
@@ -211,7 +211,7 @@ const PARTS = {
       officeScore: 85,
       specs: "16GB GDDR6 • 1440p / 4K Gaming",
       img: "https://via.placeholder.com/160x100/0f172a/ff6b6b?text=RX+9070+XT",
-      amazonUrl: "https://www.amazon.in/dp/B0DY2X7K9M",
+      amazonUrl: "https://www.amazon.in/s?k=ASRock+Radeon+RX+9070+XT+16GB",
       flipkartUrl: "https://www.flipkart.com/search?q=ASRock+Radeon+RX+9070+XT+16GB",
       amazonStock: true,
       flipkartStock: false
@@ -226,7 +226,7 @@ const PARTS = {
       officeScore: 90,
       specs: "16GB GDDR7 • 4K Gaming & Heavy Editing",
       img: "https://via.placeholder.com/160x100/0f172a/76b900?text=RTX+5070+Ti",
-      amazonUrl: "https://www.amazon.in/dp/B0DW9L4R2T",
+      amazonUrl: "https://www.amazon.in/s?k=Zotac+RTX+5070+Ti+16GB",
       flipkartUrl: "https://www.flipkart.com/search?q=Zotac+RTX+5070+Ti+16GB",
       amazonStock: true,
       flipkartStock: false
@@ -241,7 +241,7 @@ const PARTS = {
       officeScore: 92,
       specs: "16GB GDDR7 • Extreme 4K & AI/3D Work",
       img: "https://via.placeholder.com/160x100/0f172a/76b900?text=RTX+5080",
-      amazonUrl: "https://www.amazon.in/dp/B0DT4M8K2P",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+RTX+5080+Shadow+3X+OC+16GB",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+RTX+5080+Shadow+3X+OC+16GB",
       amazonStock: true,
       flipkartStock: false
@@ -258,7 +258,7 @@ const PARTS = {
       price: 6500,
       est: true,
       specs: "LGA1700 • DDR4 • Micro-ATX",
-      amazonUrl: "https://www.amazon.in/dp/B09NTMR9C9",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+PRO+H610M-E+DDR4",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+PRO+H610M-E+DDR4",
       amazonStock: true,
       flipkartStock: true
@@ -272,7 +272,7 @@ const PARTS = {
       price: 10500,
       est: true,
       specs: "LGA1700 • DDR4 • Better VRM",
-      amazonUrl: "https://www.amazon.in/dp/B0BP9325W2",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+PRO+B760M-E+DDR4",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+PRO+B760M-E+DDR4",
       amazonStock: true,
       flipkartStock: true
@@ -286,7 +286,7 @@ const PARTS = {
       price: 15500,
       est: true,
       specs: "LGA1700 • DDR5 • High-end VRM",
-      amazonUrl: "https://www.amazon.in/dp/B0BMM693NQ",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+PRO+B760M-A+WiFi+DDR5",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+PRO+B760M-A+WiFi+DDR5",
       amazonStock: true,
       flipkartStock: true
@@ -300,7 +300,7 @@ const PARTS = {
       price: 5800,
       est: true,
       specs: "AM4 • DDR4 • Budget Friendly",
-      amazonUrl: "https://www.amazon.in/dp/B08K13T57B",
+      amazonUrl: "https://www.amazon.in/s?k=Gigabyte+B450M+DS3H+V2",
       flipkartUrl: "https://www.flipkart.com/search?q=Gigabyte+B450M+DS3H+V2",
       amazonStock: true,
       flipkartStock: true
@@ -314,7 +314,7 @@ const PARTS = {
       price: 9500,
       est: true,
       specs: "AM4 • DDR4 • PCIe Gen4",
-      amazonUrl: "https://www.amazon.in/dp/B089D1YG11",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+B550M+PRO-VDH+WiFi",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+B550M+PRO-VDH+WiFi",
       amazonStock: true,
       flipkartStock: true
@@ -328,7 +328,7 @@ const PARTS = {
       price: 9800,
       est: true,
       specs: "AM5 • DDR5 • Entry Board",
-      amazonUrl: "https://www.amazon.in/dp/B0C15THTK7",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+PRO+A620M-E+DDR5",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+PRO+A620M-E+DDR5",
       amazonStock: true,
       flipkartStock: true
@@ -342,7 +342,7 @@ const PARTS = {
       price: 15500,
       est: true,
       specs: "AM5 • DDR5 • PCIe Gen5 Ready",
-      amazonUrl: "https://www.amazon.in/dp/B0BHBZRW66",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+PRO+B650M-A+WiFi+DDR5",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+PRO+B650M-A+WiFi+DDR5",
       amazonStock: true,
       flipkartStock: true
@@ -358,7 +358,7 @@ const PARTS = {
       price: 3800,
       est: true,
       specs: "Dual Channel • 3200MHz",
-      amazonUrl: "https://www.amazon.in/dp/B0143UM4TC",
+      amazonUrl: "https://www.amazon.in/s?k=Corsair+Vengeance+LPX+16GB+DDR4+3200MHz",
       flipkartUrl: "https://www.flipkart.com/search?q=Corsair+Vengeance+LPX+16GB+DDR4+3200MHz",
       amazonStock: true,
       flipkartStock: true
@@ -371,7 +371,7 @@ const PARTS = {
       price: 7500,
       est: true,
       specs: "Dual Channel • Editing Ready",
-      amazonUrl: "https://www.amazon.in/dp/B07RW6Z692",
+      amazonUrl: "https://www.amazon.in/s?k=Corsair+Vengeance+LPX+32GB+DDR4+3200MHz",
       flipkartUrl: "https://www.flipkart.com/search?q=Corsair+Vengeance+LPX+32GB+DDR4+3200MHz",
       amazonStock: true,
       flipkartStock: true
@@ -384,7 +384,7 @@ const PARTS = {
       price: 5200,
       est: true,
       specs: "DDR5 High Speed",
-      amazonUrl: "https://www.amazon.in/dp/B0BLTGMCB7",
+      amazonUrl: "https://www.amazon.in/s?k=Crucial+16GB+DDR5+5600MHz",
       flipkartUrl: "https://www.flipkart.com/search?q=Crucial+16GB+DDR5+5600MHz",
       amazonStock: true,
       flipkartStock: true
@@ -397,7 +397,7 @@ const PARTS = {
       price: 10500,
       est: true,
       specs: "Dual Channel • 6000MHz",
-      amazonUrl: "https://www.amazon.in/dp/B0BPTKD797",
+      amazonUrl: "https://www.amazon.in/s?k=Corsair+Vengeance+32GB+DDR5+6000MHz",
       flipkartUrl: "https://www.flipkart.com/search?q=Corsair+Vengeance+32GB+DDR5+6000MHz",
       amazonStock: true,
       flipkartStock: true
@@ -410,7 +410,7 @@ const PARTS = {
       price: 21500,
       est: true,
       specs: "Heavy 4K Editing / AI",
-      amazonUrl: "https://www.amazon.in/dp/B0BPL9VYPW",
+      amazonUrl: "https://www.amazon.in/s?k=Corsair+Vengeance+64GB+DDR5+6000MHz",
       flipkartUrl: "https://www.flipkart.com/search?q=Corsair+Vengeance+64GB+DDR5+6000MHz",
       amazonStock: true,
       flipkartStock: false
@@ -425,7 +425,7 @@ const PARTS = {
       price: 3200,
       est: true,
       specs: "Fast Boot & Apps",
-      amazonUrl: "https://www.amazon.in/dp/B0B25LQQPC",
+      amazonUrl: "https://www.amazon.in/s?k=Crucial+P3+500GB+NVMe+SSD",
       flipkartUrl: "https://www.flipkart.com/search?q=Crucial+P3+500GB+NVMe+SSD",
       amazonStock: true,
       flipkartStock: true
@@ -437,7 +437,7 @@ const PARTS = {
       price: 6200,
       est: true,
       specs: "Up to 5150 MB/s Read",
-      amazonUrl: "https://www.amazon.in/dp/B09QV692XY",
+      amazonUrl: "https://www.amazon.in/s?k=WD+Black+SN770+1TB+NVMe+SSD",
       flipkartUrl: "https://www.flipkart.com/search?q=WD+Black+SN770+1TB+NVMe+SSD",
       amazonStock: true,
       flipkartStock: true
@@ -449,7 +449,7 @@ const PARTS = {
       price: 12500,
       est: true,
       specs: "Large Games & Projects",
-      amazonUrl: "https://www.amazon.in/dp/B09QV5KJHV",
+      amazonUrl: "https://www.amazon.in/s?k=WD+Black+SN770+2TB+NVMe+SSD",
       flipkartUrl: "https://www.flipkart.com/search?q=WD+Black+SN770+2TB+NVMe+SSD",
       amazonStock: true,
       flipkartStock: true
@@ -464,7 +464,7 @@ const PARTS = {
       price: 3200,
       est: true,
       specs: "Safe up to ~330W load",
-      amazonUrl: "https://www.amazon.in/dp/B08H2J317T",
+      amazonUrl: "https://www.amazon.in/s?k=Cooler+Master+MWE+450+Bronze+V2",
       flipkartUrl: "https://www.flipkart.com/search?q=Cooler+Master+MWE+450+Bronze+V2",
       amazonStock: true,
       flipkartStock: true
@@ -476,7 +476,7 @@ const PARTS = {
       price: 4200,
       est: true,
       specs: "Safe up to ~405W load",
-      amazonUrl: "https://www.amazon.in/dp/B08H5V1T7R",
+      amazonUrl: "https://www.amazon.in/s?k=Cooler+Master+MWE+550+Bronze+V2",
       flipkartUrl: "https://www.flipkart.com/search?q=Cooler+Master+MWE+550+Bronze+V2",
       amazonStock: true,
       flipkartStock: true
@@ -488,7 +488,7 @@ const PARTS = {
       price: 5400,
       est: true,
       specs: "Safe up to ~480W load",
-      amazonUrl: "https://www.amazon.in/dp/B08H2NC11T",
+      amazonUrl: "https://www.amazon.in/s?k=Cooler+Master+MWE+650+Bronze+V2",
       flipkartUrl: "https://www.flipkart.com/search?q=Cooler+Master+MWE+650+Bronze+V2",
       amazonStock: true,
       flipkartStock: true
@@ -500,7 +500,7 @@ const PARTS = {
       price: 8200,
       est: true,
       specs: "Gold Efficiency • ATX 3.0",
-      amazonUrl: "https://www.amazon.in/dp/B0C7LKLSMD",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+MAG+A750GL+750W+Gold",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+MAG+A750GL+750W+Gold",
       amazonStock: true,
       flipkartStock: false
@@ -512,7 +512,7 @@ const PARTS = {
       price: 11200,
       est: true,
       specs: "Gold Efficiency • ATX 3.0",
-      amazonUrl: "https://www.amazon.in/dp/B0C7LK991Y",
+      amazonUrl: "https://www.amazon.in/s?k=MSI+MAG+A850GL+850W+Gold",
       flipkartUrl: "https://www.flipkart.com/search?q=MSI+MAG+A850GL+850W+Gold",
       amazonStock: true,
       flipkartStock: false
@@ -534,7 +534,7 @@ const PARTS = {
       price: 2200,
       est: true,
       specs: "Quiet 120mm Cooling",
-      amazonUrl: "https://www.amazon.in/dp/B0BD8C346V",
+      amazonUrl: "https://www.amazon.in/s?k=DeepCool+AG400+CPU+cooler",
       flipkartUrl: "https://www.flipkart.com/search?q=DeepCool+AG400+CPU+cooler",
       amazonStock: true,
       flipkartStock: true
@@ -545,7 +545,7 @@ const PARTS = {
       maxTdp: 260,
       price: 5192,
       specs: "Heavy Load Dual Tower",
-      amazonUrl: "https://www.amazon.in/dp/B09NQ63776",
+      amazonUrl: "https://www.amazon.in/s?k=DeepCool+AK620+CPU+cooler",
       flipkartUrl: "https://www.flipkart.com/search?q=DeepCool+AK620+CPU+cooler",
       amazonStock: true,
       flipkartStock: true
@@ -559,7 +559,7 @@ const PARTS = {
       price: 3200,
       est: true,
       specs: "Good Airflow • Tempered Glass",
-      amazonUrl: "https://www.amazon.in/dp/B0B24K1D5T",
+      amazonUrl: "https://www.amazon.in/s?k=Ant+Esports+ICE+112+Cabinet",
       flipkartUrl: "https://www.flipkart.com/search?q=Ant+Esports+ICE+112+Cabinet",
       amazonStock: true,
       flipkartStock: true
@@ -569,7 +569,7 @@ const PARTS = {
       name: "Lian Li Lancool 216 RGB Mesh Cabinet",
       price: 9390,
       specs: "2x 160mm Front Fans • High Airflow",
-      amazonUrl: "https://www.amazon.in/dp/B0BN3SY5XW",
+      amazonUrl: "https://www.amazon.in/s?k=Lian+Li+Lancool+216+RGB+Cabinet",
       flipkartUrl: "https://www.flipkart.com/search?q=Lian+Li+Lancool+216+RGB+Cabinet",
       amazonStock: true,
       flipkartStock: false
