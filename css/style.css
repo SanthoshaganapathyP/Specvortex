@@ -396,8 +396,12 @@ body {
   background: #27272a !important;
   color: #a1a1aa !important;
   border: 1px solid #3f3f46 !important;
-  cursor: not-allowed !important;
-  pointer-events: none;
-  opacity: 0.7;
+  cursor: pointer !important;
+  opacity: 0.85;
   text-align: center;
+}
+
+.buy-btn.unavailable:hover {
+  background: #3f3f46 !important;
+  color: #ffffff !important;
 }
