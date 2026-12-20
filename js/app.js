@@ -23,14 +23,16 @@ function formatINR(num) {
 
 function getBuyLinks(part) {
   const query = encodeURIComponent(part.name);
-  let amazonUrl = part.amazonUrl || `https://www.amazon.in/s?k=${query}`;
-  let flipkartUrl = part.flipkartUrl || `https://www.flipkart.com/search?q=${query}`;
+  let amazonUrl = part.amazonUrl ? part.amazonUrl.trim() : `https://www.amazon.in/s?k=${query}`;
+  let flipkartUrl = part.flipkartUrl ? part.flipkartUrl.trim() : `https://www.flipkart.com/search?q=${query}`;
 
-  if (RIGFIT_CONFIG.amazonTag && !part.amazonUrl) {
-    amazonUrl += `&tag=${encodeURIComponent(RIGFIT_CONFIG.amazonTag)}`;
-  }
-  if (RIGFIT_CONFIG.flipkartAffid && !part.flipkartUrl) {
-    flipkartUrl += `&affid=${encodeURIComponent(RIGFIT_CONFIG.flipkartAffid)}`;
+  if (typeof RIGFIT_CONFIG !== "undefined") {
+    if (RIGFIT_CONFIG.amazonTag && !part.amazonUrl) {
+      amazonUrl += `&tag=${encodeURIComponent(RIGFIT_CONFIG.amazonTag)}`;
+    }
+    if (RIGFIT_CONFIG.flipkartAffid && !part.flipkartUrl) {
+      flipkartUrl += `&affid=${encodeURIComponent(RIGFIT_CONFIG.flipkartAffid)}`;
+    }
   }
   return { amazonUrl, flipkartUrl };
 }
@@ -74,7 +76,6 @@ function init3DPreview(idx, build) {
 
   const pc = new THREE.Group();
 
-  // Cabinet dimensions based on actual model
   const W = isLancool ? 1.72 : 1.46;
   const H = isLancool ? 2.75 : 2.42;
   const D = isLancool ? 2.55 : 2.22;
@@ -85,7 +86,6 @@ function init3DPreview(idx, build) {
     metalness: 0.72
   });
 
-  // Back, Top, Bottom panels
   const backPanel = new THREE.Mesh(new THREE.BoxGeometry(0.08, H, D), darkMetal);
   backPanel.position.set(-W / 2 + 0.04, 0, 0);
   pc.add(backPanel);
@@ -98,7 +98,6 @@ function init3DPreview(idx, build) {
   bottomPanel.position.set(0, -H / 2 + 0.04, 0);
   pc.add(bottomPanel);
 
-  // Front Mesh Frame + Grille Lines
   const frontPanel = new THREE.Mesh(
     new THREE.BoxGeometry(W, H, 0.07),
     new THREE.MeshStandardMaterial({ color: 0x0d0e13, transparent: true, opacity: 0.55, roughness: 0.6 })
@@ -116,7 +115,6 @@ function init3DPreview(idx, build) {
     pc.add(bar);
   }
 
-  // PSU Shroud
   const shroud = new THREE.Mesh(
     new THREE.BoxGeometry(W - 0.1, 0.54, D - 0.15),
     new THREE.MeshStandardMaterial({ color: 0x1a1c24, roughness: 0.5 })
@@ -124,7 +122,6 @@ function init3DPreview(idx, build) {
   shroud.position.set(0, -H / 2 + 0.31, -0.02);
   pc.add(shroud);
 
-  // Tempered Glass Side Panel + Glowing Outline
   const glass = new THREE.Mesh(
     new THREE.BoxGeometry(0.03, H - 0.1, D - 0.1),
     new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, roughness: 0.05 })
@@ -135,7 +132,6 @@ function init3DPreview(idx, build) {
   const frameGeo = new THREE.BoxGeometry(W, H, D);
   pc.add(new THREE.LineSegments(new THREE.EdgesGeometry(frameGeo), new THREE.LineBasicMaterial({ color: accentColor })));
 
-  // Case Feet
   const footGeo = new THREE.CylinderGeometry(isLancool ? 0.14 : 0.11, isLancool ? 0.16 : 0.12, 0.14, 16);
   const footMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0d });
   [[-W * 0.36, D * 0.36], [W * 0.36, D * 0.36], [-W * 0.36, -D * 0.36], [W * 0.36, -D * 0.36]].forEach(([x, z]) => {
@@ -144,7 +140,6 @@ function init3DPreview(idx, build) {
     pc.add(foot);
   });
 
-  // Motherboard
   const mobo = new THREE.Mesh(
     new THREE.BoxGeometry(0.07, 1.55, 1.35),
     new THREE.MeshStandardMaterial({ color: 0x1f222a, roughness: 0.6 })
@@ -152,7 +147,6 @@ function init3DPreview(idx, build) {
   mobo.position.set(-W / 2 + 0.16, 0.18, -0.22);
   pc.add(mobo);
 
-  // RGB RAM Sticks (2 or 4 sticks based on build RAM)
   const ramMat = new THREE.MeshStandardMaterial({ color: accentColor, emissive: accentColor, emissiveIntensity: 0.9 });
   const ramCount = build.parts.ram.gb >= 32 ? 4 : 2;
   for (let i = 0; i < ramCount; i++) {
@@ -161,7 +155,6 @@ function init3DPreview(idx, build) {
     pc.add(stick);
   }
 
-  // Spinning RGB Fans
   const fans = [];
   function createFan(x, y, z, rotX = 0, rotY = 0, radius = 0.28) {
     const fanGroup = new THREE.Group();
@@ -198,23 +191,19 @@ function init3DPreview(idx, build) {
   }
 
   if (isLancool) {
-    // Lian Li Lancool 216 signature: 2 Giant 160mm front fans + 2 Top exhaust fans
     createFan(0, 0.56, D / 2 - 0.12, 0, 0, 0.46);
     createFan(0, -0.44, D / 2 - 0.12, 0, 0, 0.46);
     createFan(-0.1, H / 2 - 0.12, 0.35, Math.PI / 2, 0, 0.28);
     createFan(-0.1, H / 2 - 0.12, -0.35, Math.PI / 2, 0, 0.28);
   } else {
-    // Budget Mid-Tower: 3 standard 120mm front fans
     createFan(0, 0.7, D / 2 - 0.1, 0, 0, 0.28);
     createFan(0, 0.05, D / 2 - 0.1, 0, 0, 0.28);
     createFan(0, -0.6, D / 2 - 0.1, 0, 0, 0.28);
   }
 
-  // Rear Exhaust Fan & CPU Cooler Fan
   createFan(-0.1, 0.58, -D / 2 + 0.08, 0, 0, 0.25);
   createFan(-W / 2 + 0.46, 0.52, -0.35, 0, Math.PI / 2, 0.24);
 
-  // Graphics Card (GPU)
   if (build.parts.gpu.id !== "igpu") {
     const gpuBody = new THREE.Mesh(
       new THREE.BoxGeometry(0.62, 0.2, isLancool ? 1.55 : 1.32),
@@ -318,7 +307,6 @@ function renderBuilds() {
   builds.forEach((b, i) => init3DPreview(i, b));
 }
 
-// Event listeners
 budgetSlider.addEventListener("input", () => {
   budgetInput.value = budgetSlider.value;
 });
@@ -353,7 +341,7 @@ document.querySelectorAll(".use-btn:not(#buildBtn)").forEach((btn) => {
   });
 });
 
-if (RIGFIT_CONFIG.amazonTag || RIGFIT_CONFIG.flipkartAffid) {
+if (typeof RIGFIT_CONFIG !== "undefined" && (RIGFIT_CONFIG.amazonTag || RIGFIT_CONFIG.flipkartAffid)) {
   affiliateNotice.textContent = "Note: Some buy links may be affiliate links.";
 }
 
