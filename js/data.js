@@ -54,7 +54,6 @@ const PARTS = {
       brand: "Intel",
       socket: "LGA1700",
       price: 14499,
-      est: true,
       tdp: 65,
       minVrm: 1,
       gameScore: 68,
@@ -100,7 +99,6 @@ const PARTS = {
       brand: "AMD",
       socket: "AM5",
       price: 23999,
-      est: true,
       tdp: 105,
       minVrm: 2,
       gameScore: 86,
@@ -133,7 +131,6 @@ const PARTS = {
       brand: "Intel",
       socket: "LGA1700",
       price: 29499,
-      est: true,
       tdp: 125,
       minVrm: 2,
       gameScore: 91,
@@ -149,7 +146,6 @@ const PARTS = {
       brand: "Intel",
       socket: "LGA1851",
       price: 23999,
-      est: true,
       tdp: 125,
       minVrm: 2,
       gameScore: 91,
@@ -180,7 +176,6 @@ const PARTS = {
       brand: "AMD",
       socket: "AM5",
       price: 62754,
-      est: true,
       tdp: 170,
       minVrm: 3,
       gameScore: 97,
@@ -196,7 +191,6 @@ const PARTS = {
       brand: "Intel",
       socket: "LGA1700",
       price: 51500,
-      est: true,
       tdp: 253,
       minVrm: 3,
       gameScore: 99,
@@ -212,7 +206,6 @@ const PARTS = {
       brand: "Intel",
       socket: "LGA1851",
       price: 57500,
-      est: true,
       tdp: 250,
       minVrm: 3,
       gameScore: 100,
@@ -240,7 +233,6 @@ const PARTS = {
       id: "rx6600",
       name: "ASRock Radeon RX 6600 Challenger D 8GB",
       price: 21139,
-      est: true,
       tdp: 132,
       gameScore: 52,
       editScore: 45,
@@ -332,7 +324,6 @@ const PARTS = {
       ddr: "DDR4",
       vrm: 1,
       price: 7999,
-      est: true,
       specs: "LGA1700 • DDR4 • Micro-ATX",
       buyUrl: "https://amzn.in/d/0dSwxAMb"
     },
@@ -343,7 +334,6 @@ const PARTS = {
       ddr: "DDR4",
       vrm: 2,
       price: 9500,
-      est: true,
       specs: "LGA1700 • DDR4 • Better VRM",
       buyUrl: "https://amzn.in/d/099gTvnb"
     },
@@ -354,9 +344,19 @@ const PARTS = {
       ddr: "DDR5",
       vrm: 3,
       price: 17999,
-      est: true,
       specs: "LGA1700 • DDR5 • High-end VRM",
       buyUrl: "https://amzn.in/d/0c5FlP4l"
+    },
+    {
+      id: "z790-d5",
+      name: "MSI MAG Z790 Tomahawk WiFi DDR5 Motherboard",
+      socket: "LGA1700",
+      ddr: "DDR5",
+      vrm: 3,
+      price: 27500,
+      est: true,
+      specs: "LGA1700 • DDR5 • Flagship i9 VRM",
+      buyUrl: "https://amzn.in/d/0gvv4D6w"
     },
 
     // --- LGA1851 (Intel Core Ultra) ---
@@ -367,7 +367,6 @@ const PARTS = {
       ddr: "DDR5",
       vrm: 2,
       price: 16149,
-      est: true,
       specs: "LGA1851 • DDR5 • Core Ultra Ready",
       buyUrl: "https://amzn.in/d/0cnLM1ne"
     },
@@ -378,21 +377,8 @@ const PARTS = {
       ddr: "DDR5",
       vrm: 3,
       price: 35799,
-      est: true,
       specs: "LGA1851 • DDR5 • Flagship VRM & PCIe Gen5",
       buyUrl: "https://amzn.in/d/0h7ZJ598"
-    },
-    // --- LGA1851 (Intel Core Ultra) ---
-    {
-      id: "b860m-d5",
-      name: "MSI PRO B860M-A WiFi DDR5 Motherboard",
-      socket: "LGA1851",
-      ddr: "DDR5",
-      vrm: 2,
-      price: 18500,
-      est: true,
-      specs: "LGA1851 • DDR5 • Core Ultra Ready",
-      buyUrl: "https://amzn.in/d/0gvv4D6w"
     },
 
     // --- AM4 ---
@@ -403,7 +389,6 @@ const PARTS = {
       ddr: "DDR4",
       vrm: 1,
       price: 6349,
-      est: true,
       specs: "AM4 • DDR4 • Budget Friendly",
       buyUrl: "https://amzn.in/d/0fdUIIZB"
     },
@@ -414,7 +399,6 @@ const PARTS = {
       ddr: "DDR4",
       vrm: 2,
       price: 10745,
-      est: true,
       specs: "AM4 • DDR4 • PCIe Gen4",
       buyUrl: "https://amzn.in/d/08q2gY6J"
     },
@@ -427,7 +411,6 @@ const PARTS = {
       ddr: "DDR5",
       vrm: 2,
       price: 8259,
-      est: true,
       specs: "AM5 • DDR5 • Entry Board",
       buyUrl: "https://dl.flipkart.com/s/MHSsc9NNNN"
     },
@@ -438,7 +421,6 @@ const PARTS = {
       ddr: "DDR5",
       vrm: 3,
       price: 11966,
-      est: true,
       specs: "AM5 • DDR5 • PCIe Gen5 Ready",
       buyUrl: "https://amzn.in/d/08DfZy0U"
     },
@@ -449,7 +431,6 @@ const PARTS = {
       ddr: "DDR5",
       vrm: 3,
       price: 39999,
-      est: true,
       specs: "AM5 • DDR5 • ATX Heavy VRM",
       buyUrl: "https://amzn.in/d/09oI6nqW"
     }
@@ -457,12 +438,20 @@ const PARTS = {
 
   rams: [
     {
+      id: "d4-8",
+      name: "Corsair Vengeance LPX 8GB (1x8GB) DDR4 3200MHz",
+      ddr: "DDR4",
+      gb: 8,
+      price: 7540,
+      specs: "Budget Single Stick • 3200MHz",
+      buyUrl: "https://amzn.in/d/02ftrAn7"
+    },
+    {
       id: "d4-16",
       name: "Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz",
       ddr: "DDR4",
       gb: 16,
       price: 24537,
-      est: true,
       specs: "Dual Channel • 3200MHz",
       buyUrl: "https://amzn.in/d/05FC7nEm"
     },
@@ -472,9 +461,17 @@ const PARTS = {
       ddr: "DDR4",
       gb: 32,
       price: 29999,
-      est: true,
       specs: "Dual Channel • Editing Ready",
       buyUrl: "https://amzn.in/d/05ttYKJ1"
+    },
+    {
+      id: "d5-8",
+      name: "Crucial 8GB DDR5 4800MHz Desktop RAM",
+      ddr: "DDR5",
+      gb: 8,
+      price: 12999,
+      specs: "Budget DDR5 • 4800MHz",
+      buyUrl: "https://amzn.in/d/07JKUVC1"
     },
     {
       id: "d5-16",
@@ -482,7 +479,6 @@ const PARTS = {
       ddr: "DDR5",
       gb: 16,
       price: 30999,
-      est: true,
       specs: "DDR5 High Speed",
       buyUrl: "https://amzn.in/d/0atwaViO"
     },
@@ -492,7 +488,6 @@ const PARTS = {
       ddr: "DDR5",
       gb: 32,
       price: 56999,
-      est: true,
       specs: "Dual Channel • 6000MHz",
       buyUrl: "https://amzn.in/d/0gwLQ05c"
     },
@@ -502,36 +497,15 @@ const PARTS = {
       ddr: "DDR5",
       gb: 64,
       price: 167730,
-      est: true,
       specs: "Heavy 4K Editing / AI",
       buyUrl: "https://amzn.in/d/0bP7yTD1"
     }
-    {
-      id: "d4-8",
-      name: "Corsair Vengeance LPX 8GB (1x8GB) DDR4 3200MHz",
-      ddr: "DDR4",
-      gb: 8,
-      price: 7540,
-      est: true,
-      specs: "Budget Single Stick • 3200MHz",
-      buyUrl: "https://amzn.in/d/02ftrAn7"
-    },
-    {
-      id: "d5-8",
-      name: "Crucial 8GB DDR5 4800MHz Desktop RAM",
-      ddr: "DDR5",
-      gb: 8,
-      price: 12999,
-      est: true,
-      specs: "Budget DDR5 • 4800MHz",
-      buyUrl: "https://amzn.in/d/07JKUVC1"
-    },
   ],
 
   ssds: [
     {
       id: "ssd-500",
-      name: "Crucial P3 plus 500GB PCIe 4.0 NVMe M.2 SSD",
+      name: "Crucial P3 Plus 500GB PCIe 4.0 NVMe M.2 SSD",
       gb: 500,
       price: 12980,
       est: true,
@@ -633,10 +607,19 @@ const PARTS = {
     {
       id: "cool-ak620",
       name: "DeepCool AK620 Dual-Tower Cooler",
-      maxTdp: 260,
+      maxTdp: 240,
       price: 5192,
       specs: "Heavy Load Dual Tower",
       buyUrl: "https://www.amazon.in/s?k=DeepCool+AK620+CPU+cooler"
+    },
+    {
+      id: "cool-aio360",
+      name: "DeepCool LS720 / LE720 360mm ARGB Liquid Cooler",
+      maxTdp: 350,
+      price: 9500,
+      est: true,
+      specs: "360mm AIO • i9 / Ultra 9 / Ryzen 9 Ready",
+      buyUrl: "https://www.amazon.in/s?k=DeepCool+360mm+AIO+Liquid+Cooler"
     }
   ],
 
