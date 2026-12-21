@@ -25,12 +25,6 @@ function getBuyUrl(part) {
   if (part.buyUrl && part.buyUrl.trim()) {
     return part.buyUrl.trim();
   }
-  if (part.amazonUrl && part.amazonUrl.trim()) {
-    return part.amazonUrl.trim();
-  }
-  if (part.flipkartUrl && part.flipkartUrl.trim()) {
-    return part.flipkartUrl.trim();
-  }
   return `https://www.amazon.in/s?k=${encodeURIComponent(part.name)}`;
 }
 
