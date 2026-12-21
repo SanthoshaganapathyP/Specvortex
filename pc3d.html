@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecVortex 3D Panoramic PC</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at 50% 45%, #2b1d12 0%, #0d0f14 70%);
+      overflow: hidden;
+      font-family: system-ui, sans-serif;
+    }
+    #hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="hint">Drag to rotate 360° • Scroll to zoom</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(4.5, 2.2, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 0.1, 0);
+    controls.minDistance = 2.8;
+    controls.maxDistance = 12;
+
+    // --- Lights ---
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+    const keyLight = new THREE.DirectionalLight(0xffe0b5, 1.4);
+    keyLight.position.set(5, 6, 4);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.9);
+    rimLight.position.set(-5, 3, -4);
+    scene.add(rimLight);
+
+    // Internal RGB bounce lights
+    const rgbLight1 = new THREE.PointLight(0x00f0ff, 1.8, 5);
+    rgbLight1.position.set(1.2, 0.3, 0.4);
+    scene.add(rgbLight1);
+
+    const rgbLight2 = new THREE.PointLight(0xc084fc, 1.6, 5);
+    rgbLight2.position.set(-0.2, 0.6, 0.5);
+    scene.add(rgbLight2);
+
+    const pc = new THREE.Group();
+    scene.add(pc);
+
+    // --- Materials ---
+    const blackMetal = new THREE.MeshStandardMaterial({ color: 0x111318, metalness: 0.65, roughness: 0.32 });
+    const darkMatte = new THREE.MeshStandardMaterial({ color: 0x0b0d11, metalness: 0.35, roughness: 0.7 });
+    const pcbMat = new THREE.MeshStandardMaterial({ color: 0x14171f, metalness: 0.2, roughness: 0.6 });
+    const gpuBody = new THREE.MeshStandardMaterial({ color: 0x1c1f26, metalness: 0.7, roughness: 0.35 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.08,
+      roughness: 0.05,
+      metalness: 0.1,
+      clearcoat: 1.0,
+      side: THREE.DoubleSide
+    });
+
+    // Helper: spinning RGB fan
+    const fanBladesList = [];
+    const rgbMats = [];
+    function createRGBFan(radius = 0.52, colorHex = 0x00f0ff) {
+      const fan = new THREE.Group();
+      // Frame
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(radius, 0.06, 12, 32),
+        darkMatte
+      );
+      fan.add(ring);
+
+      // Glowing RGB halo
+      const haloMat = new THREE.MeshBasicMaterial({ color: colorHex });
+      rgbMats.push(haloMat);
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(radius - 0.07, 0.025, 10, 32),
+        haloMat
+      );
+      fan.add(halo);
+
+      // Blades
+      const blades = new THREE.Group();
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.09, 20), haloMat);
+      hub.rotation.x = Math.PI / 2;
+      blades.add(hub);
+
+      const bladeMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: colorHex,
+        emissiveIntensity: 0.35,
+        roughness: 0.3,
+        transparent: true,
+        opacity: 0.85
+      });
+      rgbMats.push(bladeMat);
+
+      for (let i = 0; i < 7; i++) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.08, radius * 0.72, 0.02), bladeMat);
+        const angle = (i / 7) * Math.PI * 2;
+        b.position.set(Math.cos(angle) * radius * 0.45, Math.sin(angle) * radius * 0.45, 0);
+        b.rotation.z = angle + Math.PI / 2;
+        b.rotation.x = 0.45;
+        blades.add(b);
+      }
+      fan.add(blades);
+      fanBladesList.push(blades);
+      return fan;
+    }
+
+    // --- Chassis Dimensions ---
+    const W = 4.2, H = 3.2, D = 2.0;
+
+    // Back panel
+    const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.12), blackMetal);
+    back.position.set(0, 0, -D / 2);
+    pc.add(back);
+
+    // Top & Bottom shells
+    const topPlate = new THREE.Mesh(new THREE.BoxGeometry(W + 0.1, 0.18, D + 0.1), blackMetal);
+    topPlate.position.set(0, H / 2, 0);
+    pc.add(topPlate);
+
+    const botPlate = new THREE.Mesh(new THREE.BoxGeometry(W + 0.1, 0.22, D + 0.1), blackMetal);
+    botPlate.position.set(0, -H / 2, 0);
+    pc.add(botPlate);
+
+    // Left rear panel + Right front bezel pillar
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, H, D), blackMetal);
+    leftWall.position.set(-W / 2, 0, 0);
+    pc.add(leftWall);
+
+    const rightPillar = new THREE.Mesh(new THREE.BoxGeometry(0.28, H, 0.28), blackMetal);
+    rightPillar.position.set(W / 2 - 0.1, 0, D / 2 - 0.1);
+    pc.add(rightPillar);
+
+    // Case Feet
+    const footPositions = [[-1.55, -H / 2 - 0.2], [1.55, -H / 2 - 0.2]];
+    footPositions.forEach(([fx, fy]) => {
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.16, D * 0.75), blackMetal);
+      foot.position.set(fx, fy, 0);
+      pc.add(foot);
+    });
+
+    // --- Motherboard ---
+    const mobo = new THREE.Mesh(new THREE.BoxGeometry(2.3, 2.55, 0.08), pcbMat);
+    mobo.position.set(-0.65, -0.05, -D / 2 + 0.16);
+    pc.add(mobo);
+
+    // I/O Shroud (left side of mobo)
+    const shroud = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.35, 0.28), gpuBody);
+    shroud.position.set(-1.55, 0.45, -D / 2 + 0.3);
+    pc.add(shroud);
+
+    // --- CPU AIO Pump Block (Glowing Amber/Gold) ---
+    const pumpBlock = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.35), gpuBody);
+    pumpBlock.position.set(-0.8, 0.35, -D / 2 + 0.35);
+    pc.add(pumpBlock);
+
+    const pumpLogo = new THREE.Mesh(
+      new THREE.BoxGeometry(0.28, 0.28, 0.03),
+      new THREE.MeshBasicMaterial({ color: 0xffa500 })
+    );
+    pumpLogo.position.set(-0.8, 0.35, -D / 2 + 0.53);
+    pc.add(pumpLogo);
+
+    // --- 4 RGB RAM Sticks ---
+    const ramColors = [0x00f0ff, 0x3b82f6, 0xc084fc, 0x34d399];
+    for (let i = 0; i < 4; i++) {
+      const ram = new THREE.Mesh(
+        new THREE.BoxGeometry(0.055, 0.9, 0.22),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
+      );
+      ram.position.set(-0.2 + i * 0.11, 0.35, -D / 2 + 0.32);
+      pc.add(ram);
+
+      const stripMat = new THREE.MeshBasicMaterial({ color: ramColors[i] });
+      rgbMats.push(stripMat);
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.9, 0.05), stripMat);
+      strip.position.set(-0.2 + i * 0.11, 0.35, -D / 2 + 0.44);
+      pc.add(strip);
+    }
+
+    // --- 3 Side-Mounted RGB Fans ---
+    const sideColors = [0x00f0ff, 0xa855f7, 0x22c55e];
+    for (let i = 0; i < 3; i++) {
+      const fan = createRGBFan(0.45, sideColors[i]);
+      fan.position.set(1.25, -0.92 + i * 0.94, -D / 2 + 0.26);
+      pc.add(fan);
+    }
+
+    // --- 3 Top AIO Radiator Fans ---
+    for (let i = 0; i < 3; i++) {
+      const topFan = createRGBFan(0.42, sideColors[i]);
+      topFan.rotation.x = Math.PI / 2;
+      topFan.position.set(-0.9 + i * 0.95, H / 2 - 0.18, 0.05);
+      pc.add(topFan);
+    }
+
+    // --- Curved AIO Liquid Cooling Tubes ---
+    const tubeMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.65, metalness: 0.2 });
+    [-0.06, 0.06].forEach((offset) => {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.6, 0.2 + offset, -D / 2 + 0.48),
+        new THREE.Vector3(0.25, 0.15 + offset, -D / 2 + 0.95),
+        new THREE.Vector3(1.15, 0.85 + offset, -D / 2 + 0.72),
+        new THREE.Vector3(1.35, 1.32, -D / 2 + 0.35)
+      ]);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.045, 10, false), tubeMat);
+      pc.add(tube);
+    });
+
+    // --- Horizontal RTX-Style GPU ---
+    const gpu = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.46, 0.98), gpuBody);
+    gpu.position.set(-0.55, -0.58, -D / 2 + 0.72);
+    pc.add(gpu);
+
+    const gpuAccent = new THREE.Mesh(
+      new THREE.BoxGeometry(0.22, 0.16, 0.02),
+      new THREE.MeshBasicMaterial({ color: 0xffa500 })
+    );
+    gpuAccent.position.set(0.45, -0.58, -D / 2 + 1.22);
+    pc.add(gpuAccent);
+
+    // Braided GPU power cable
+    const cableCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.45, -0.78, -D / 2 + 1.2),
+      new THREE.Vector3(-0.45, -1.15, -D / 2 + 1.25),
+      new THREE.Vector3(-0.45, -1.45, -D / 2 + 0.85)
+    ]);
+    const gpuCable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 16, 0.055, 8, false), tubeMat);
+    pc.add(gpuCable);
+
+    // --- Panoramic Tempered Glass Panels ---
+    const frontGlass = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.1, H - 0.25), glassMat);
+    frontGlass.position.set(0, 0, D / 2);
+    pc.add(frontGlass);
+
+    const rightGlass = new THREE.Mesh(new THREE.PlaneGeometry(D - 0.1, H - 0.25), glassMat);
+    rightGlass.rotation.y = Math.PI / 2;
+    rightGlass.position.set(W / 2, 0, 0);
+    pc.add(rightGlass);
+
+    // --- Animation Loop ---
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Spin fans
+      fanBladesList.forEach((b, i) => {
+        b.rotation.z += 0.18 + (i % 2) * 0.03;
+      });
+
+      // Subtle RGB color wave
+      const hue = (t * 0.08) % 1;
+      rgbLight1.color.setHSL(hue, 0.9, 0.6);
+      rgbLight2.color.setHSL((hue + 0.35) % 1, 0.9, 0.6);
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
