@@ -538,7 +538,7 @@ const PARTS = {
       price: 3200,
       est: true,
       specs: "Safe up to ~330W load",
-      buyUrl: "https://www.amazon.in/s?k=Cooler+Master+MWE+450+Bronze+V2"
+      buyUrl: "https://amzn.in/d/09Ec0xjK"
     },
     {
       id: "psu-550",
@@ -547,7 +547,7 @@ const PARTS = {
       price: 4200,
       est: true,
       specs: "Safe up to ~405W load",
-      buyUrl: "https://www.amazon.in/s?k=Cooler+Master+MWE+550+Bronze+V2"
+      buyUrl: "https://amzn.in/d/0gXb8OYn"
     },
     {
       id: "psu-650",
@@ -556,7 +556,7 @@ const PARTS = {
       price: 5400,
       est: true,
       specs: "Safe up to ~480W load",
-      buyUrl: "https://www.amazon.in/s?k=Cooler+Master+MWE+650+Bronze+V2"
+      buyUrl: "https://amzn.in/d/08fbUWBk"
     },
     {
       id: "psu-750",
@@ -565,7 +565,7 @@ const PARTS = {
       price: 8200,
       est: true,
       specs: "Gold Efficiency • ATX 3.0",
-      buyUrl: "https://www.amazon.in/s?k=MSI+MAG+A750GL+750W+Gold"
+      buyUrl: "https://amzn.in/d/03cwmRor"
     },
     {
       id: "psu-850",
@@ -574,7 +574,7 @@ const PARTS = {
       price: 11200,
       est: true,
       specs: "Gold Efficiency • ATX 3.0",
-      buyUrl: "https://www.amazon.in/s?k=MSI+MAG+A850GL+850W+Gold"
+      buyUrl: "https://amzn.in/d/07C8gCWZ"
     },
     {
       id: "psu-1000",
@@ -583,7 +583,7 @@ const PARTS = {
       price: 16500,
       est: true,
       specs: "Gold Efficiency • ATX 3.0 • High-End GPU Ready",
-      buyUrl: "https://www.amazon.in/s?k=Corsair+RM1000e+1000W+Gold+PSU"
+      buyUrl: "https://amzn.in/d/0hW0wvIF"
     }
   ],
 
@@ -597,29 +597,30 @@ const PARTS = {
     },
     {
       id: "cool-air",
-      name: "DeepCool AG400 120mm Tower Air Cooler",
+      name: "Cooler Master Hyper 212 Spectrum V3 120mm Air Cooler",
       maxTdp: 150,
-      price: 2200,
+      price: 2070,
       est: true,
-      specs: "Quiet 120mm Cooling",
-      buyUrl: "https://www.amazon.in/s?k=DeepCool+AG400+CPU+cooler"
+      specs: "Quiet 120mm ARGB Cooling",
+      buyUrl: "https://www.amazon.in/s?k=Cooler+Master+Hyper+212+Spectrum+V3+CPU+Cooler"
     },
     {
       id: "cool-ak620",
-      name: "DeepCool AK620 Dual-Tower Cooler",
+      name: "Thermalright Peerless Assassin 120 SE Dual-Tower Cooler",
       maxTdp: 240,
-      price: 5192,
+      price: 5999,
+      est: true,
       specs: "Heavy Load Dual Tower",
-      buyUrl: "https://www.amazon.in/s?k=DeepCool+AK620+CPU+cooler"
+      buyUrl: "https://www.amazon.in/s?k=Thermalright+Peerless+Assassin+120+SE+CPU+Cooler"
     },
     {
       id: "cool-aio360",
-      name: "DeepCool LS720 / LE720 360mm ARGB Liquid Cooler",
+      name: "Cooler Master MasterLiquid 360L Core 360mm ARGB Liquid Cooler",
       maxTdp: 350,
-      price: 9500,
+      price: 8500,
       est: true,
       specs: "360mm AIO • i9 / Ultra 9 / Ryzen 9 Ready",
-      buyUrl: "https://www.amazon.in/s?k=DeepCool+360mm+AIO+Liquid+Cooler"
+      buyUrl: "https://www.amazon.in/s?k=Cooler+Master+MasterLiquid+360L+Core+ARGB+360mm"
     }
   ],
 
@@ -630,14 +631,14 @@ const PARTS = {
       price: 3200,
       est: true,
       specs: "Good Airflow • Tempered Glass",
-      buyUrl: "https://www.amazon.in/s?k=Ant+Esports+ICE+112+Cabinet"
+      buyUrl: "https://amzn.eu/d/0iTUs3vr"
     },
     {
       id: "cab-lancool",
       name: "Lian Li Lancool 216 RGB Mesh Cabinet",
       price: 9390,
       specs: "2x 160mm Front Fans • High Airflow",
-      buyUrl: "https://www.amazon.in/s?k=Lian+Li+Lancool+216+RGB+Cabinet"
+      buyUrl: "https://amzn.in/d/0h60IQ9q"
     }
   ]
 };
